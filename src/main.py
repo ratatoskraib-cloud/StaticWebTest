@@ -1,8 +1,16 @@
-from textnode import TextNode, TextType
+import os
+import shutil
+from populate_public import clear_public_repop 
+from page_gen import generate_pages_recursive
 
 
 def main():
-    test = TextNode("anchor text", TextType.LINK, "www.boot.dev")
-    print(test)
+    #copying files from static to cleared public
+    clear_public_repop()
+    
+    generate_pages_recursive("content", "template.html", "public")
+
+    
 
 main()
+
