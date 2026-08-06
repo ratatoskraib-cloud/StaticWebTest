@@ -8,7 +8,7 @@ def main():
     #establishing base path for GitHub Pages
     basepath = "/"
     if len(sys.argv) > 1:
-        basepath = sys.argv
+        basepath = sys.argv[1]
 
     #copying files from static to cleared public
     clear_public_repop("static", "docs")
