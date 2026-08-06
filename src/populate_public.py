@@ -1,11 +1,12 @@
 import os, shutil
 
-def clear_public_repop():
-    if os.path.exists("public"):
-        print("emptying public directory")
-        shutil.rmtree("public")
-        os.mkdir("public")
-    recurse_copy_to_public("static", "public")
+def clear_public_repop(source, destination):
+    if os.path.exists(destination):
+        print(f"emptying {destination} directory")
+        shutil.rmtree(destination)
+    
+    os.mkdir(destination)
+    recurse_copy_to_public(source, destination)
     
         
 
